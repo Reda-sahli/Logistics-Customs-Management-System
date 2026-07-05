@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const reports_controller_1 = require("../controllers/reports.controller");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.use(auth_1.authenticateToken);
+router.get('/summary', reports_controller_1.getSummary);
+router.get('/by-status', reports_controller_1.getByStatus);
+router.get('/by-month', reports_controller_1.getByMonth);
+router.get('/by-category', reports_controller_1.getByCategory);
+router.get('/top-services', reports_controller_1.getTopServices);
+router.get('/top-clients', reports_controller_1.getTopClients);
+router.get('/export-csv', reports_controller_1.exportCSV);
+router.get('/full-data', reports_controller_1.getFullReportData);
+exports.default = router;

@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const shipping_records_controller_1 = require("../controllers/shipping-records.controller");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.use(auth_1.authenticateToken);
+router.get('/', shipping_records_controller_1.getShippingRecords);
+router.get('/export-csv', shipping_records_controller_1.exportShippingRecordsCSV);
+router.post('/', shipping_records_controller_1.createShippingRecord);
+router.put('/:id', shipping_records_controller_1.updateShippingRecord);
+router.delete('/:id', auth_1.requireAdmin, shipping_records_controller_1.deleteShippingRecord);
+exports.default = router;

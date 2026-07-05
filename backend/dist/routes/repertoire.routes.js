@@ -1,0 +1,13 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const repertoire_controller_1 = require("../controllers/repertoire.controller");
+const auth_1 = require("../middleware/auth");
+const router = (0, express_1.Router)();
+router.use(auth_1.authenticateToken);
+router.get('/', repertoire_controller_1.getRepertoires);
+router.get('/export-csv', repertoire_controller_1.exportRepertoireCSV);
+router.post('/', repertoire_controller_1.createRepertoire);
+router.put('/:id', repertoire_controller_1.updateRepertoire);
+router.delete('/:id', auth_1.requireAdmin, repertoire_controller_1.deleteRepertoire);
+exports.default = router;
