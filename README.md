@@ -1,4 +1,3 @@
-"# Logistics-Customs-Management-System" 
 # Logistics & Customs Management System
 
 Monorepo for a full-stack logistics and customs management application with a React frontend, Express.js REST API, and PostgreSQL database.
